@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -255,19 +255,19 @@
 
 <header>
   <div>
-    <div class="logo">⚡ Options Price Predictor</div>
-    <div class="subtitle">Predicción de precio por cobertura de opciones · Max Pain · OI Analysis</div>
+    <div class="logo">âš¡ Options Price Predictor</div>
+    <div class="subtitle">PredicciÃ³n de precio por cobertura de opciones Â· Max Pain Â· OI Analysis</div>
   </div>
 </header>
 
 <div class="container">
 
   <div class="search-card">
-    <h2>Configuración</h2>
+    <h2>ConfiguraciÃ³n</h2>
     <div class="form-row">
       <div class="field">
-        <label>Símbolo (ticker)</label>
-        <input id="ticker" type="text" placeholder="AAPL, TSLA, SPY…" maxlength="10" />
+        <label>SÃ­mbolo (ticker)</label>
+        <input id="ticker" type="text" placeholder="AAPL, TSLA, SPYâ€¦" maxlength="10" spellcheck="false" autocomplete="off" />
       </div>
       <div class="field">
         <label>Fecha de vencimiento</label>
@@ -281,8 +281,8 @@
     </div>
     <div id="status"></div>
     <p class="api-hint">
-      API gratuita en <a href="https://www.alphavantage.co/support/#api-key" target="_blank">alphavantage.co</a> (25 req/día en plan free).
-      Las opciones requieren plan premium — con la clave demo se cargan datos de ejemplo.
+      API gratuita en <a href="https://www.alphavantage.co/support/#api-key" target="_blank">alphavantage.co</a> (25 req/dÃ­a en plan free).
+      Las opciones requieren plan premium â€” con la clave demo se cargan datos de ejemplo.
     </p>
   </div>
 
@@ -290,36 +290,36 @@
     <div class="summary-grid">
       <div class="metric-card">
         <div class="label">Precio actual</div>
-        <div class="value blue" id="m-price">—</div>
-        <div class="sub" id="m-change">—</div>
+        <div class="value blue" id="m-price">â€”</div>
+        <div class="sub" id="m-change">â€”</div>
       </div>
       <div class="metric-card">
         <div class="label">Max Pain</div>
-        <div class="value yellow" id="m-maxpain">—</div>
-        <div class="sub" id="m-maxpain-sub">—</div>
+        <div class="value yellow" id="m-maxpain">â€”</div>
+        <div class="sub" id="m-maxpain-sub">â€”</div>
       </div>
       <div class="metric-card">
         <div class="label">Ratio Put/Call (OI)</div>
-        <div class="value" id="m-pcr">—</div>
-        <div class="sub" id="m-pcr-sub">—</div>
+        <div class="value" id="m-pcr">â€”</div>
+        <div class="sub" id="m-pcr-sub">â€”</div>
       </div>
       <div class="metric-card">
         <div class="label">OI Total</div>
-        <div class="value purple" id="m-oi">—</div>
-        <div class="sub" id="m-oi-sub">—</div>
+        <div class="value purple" id="m-oi">â€”</div>
+        <div class="sub" id="m-oi-sub">â€”</div>
       </div>
       <div class="metric-card">
         <div class="label">Sesgo IV</div>
-        <div class="value" id="m-skew">—</div>
-        <div class="sub" id="m-skew-sub">—</div>
+        <div class="value" id="m-skew">â€”</div>
+        <div class="sub" id="m-skew-sub">â€”</div>
       </div>
     </div>
 
     <div class="verdict-card">
-      <h3>Veredicto · Precio objetivo estimado</h3>
+      <h3>Veredicto Â· Precio objetivo estimado</h3>
       <div class="verdict-content">
-        <div class="verdict-badge" id="v-badge">—</div>
-        <div class="verdict-text" id="v-text">—</div>
+        <div class="verdict-badge" id="v-badge">â€”</div>
+        <div class="verdict-text" id="v-text">â€”</div>
       </div>
     </div>
 
@@ -335,14 +335,14 @@
     </div>
 
     <div class="disclaimer">
-      ⚠️ Esta herramienta es solo para fines educativos e informativos. No constituye asesoramiento financiero ni una recomendación de inversión. Los datos de opciones son históricos o aproximados. Siempre investigá de forma independiente antes de tomar decisiones de inversión.
+      âš ï¸ Esta herramienta es solo para fines educativos e informativos. No constituye asesoramiento financiero ni una recomendaciÃ³n de inversiÃ³n. Los datos de opciones son histÃ³ricos o aproximados. Siempre investigÃ¡ de forma independiente antes de tomar decisiones de inversiÃ³n.
     </div>
   </div>
 
 </div>
 
 <script>
-// ── helpers ──────────────────────────────────────────────────────────────────
+// â”€â”€ helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const $ = id => document.getElementById(id);
 let charts = {};
@@ -356,7 +356,7 @@ function setStatus(msg, cls = '') {
 }
 
 function fmtNum(n, dec = 2) {
-  return n == null ? '—' : Number(n).toFixed(dec);
+  return n == null ? 'â€”' : Number(n).toFixed(dec);
 }
 
 function fmtK(n) {
@@ -369,10 +369,10 @@ function destroyChart(id) {
   if (charts[id]) { charts[id].destroy(); delete charts[id]; }
 }
 
-// ── max pain calculation ─────────────────────────────────────────────────────
+// â”€â”€ max pain calculation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // For each candidate strike S:
-//   pain_calls = Σ max(0, S - strike_i) * call_oi_i   (ITM calls lose value)
-//   pain_puts  = Σ max(0, strike_i - S) * put_oi_i    (ITM puts lose value)
+//   pain_calls = Î£ max(0, S - strike_i) * call_oi_i   (ITM calls lose value)
+//   pain_puts  = Î£ max(0, strike_i - S) * put_oi_i    (ITM puts lose value)
 //   total_pain = pain_calls + pain_puts
 // Max pain = S that minimises total_pain (sellers profit most there)
 
@@ -393,7 +393,7 @@ function calcMaxPain(chain) {
   return { maxPainStrike, painByStrike };
 }
 
-// ── chart builders ───────────────────────────────────────────────────────────
+// â”€â”€ chart builders â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const CHART_DEFAULTS = {
   responsive: true,
@@ -492,7 +492,7 @@ function buildPainChart(painByStrike, maxPainStrike) {
   });
 }
 
-// ── render results ───────────────────────────────────────────────────────────
+// â”€â”€ render results â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function renderResults(ticker, currentPrice, change, chain, expiry) {
   $('results').style.display = 'block';
@@ -527,15 +527,15 @@ function renderResults(ticker, currentPrice, change, chain, expiry) {
 
   $('m-pcr').textContent = fmtNum(pcr, 2);
   $('m-pcr').className = `value ${pcr > 1.1 ? 'red' : pcr < 0.8 ? 'green' : 'blue'}`;
-  $('m-pcr-sub').textContent = pcr > 1.1 ? 'Put-heavy · sesgo bajista' : pcr < 0.8 ? 'Call-heavy · sesgo alcista' : 'Neutral';
+  $('m-pcr-sub').textContent = pcr > 1.1 ? 'Put-heavy Â· sesgo bajista' : pcr < 0.8 ? 'Call-heavy Â· sesgo alcista' : 'Neutral';
 
   $('m-oi').textContent = fmtK(totalOI);
-  $('m-oi-sub').textContent = `Calls ${fmtK(callOI)} · Puts ${fmtK(putOI)}`;
+  $('m-oi-sub').textContent = `Calls ${fmtK(callOI)} Â· Puts ${fmtK(putOI)}`;
 
   if (skew !== null) {
     $('m-skew').textContent = `${skew >= 0 ? '+' : ''}${fmtNum(skew * 100, 1)}%`;
     $('m-skew').className = `value ${skew > 0.02 ? 'red' : skew < -0.02 ? 'green' : 'blue'}`;
-    $('m-skew-sub').textContent = skew > 0.02 ? 'Puts OTM más caros (miedo)' : skew < -0.02 ? 'Calls OTM más caros (codicia)' : 'IV equilibrado';
+    $('m-skew-sub').textContent = skew > 0.02 ? 'Puts OTM mÃ¡s caros (miedo)' : skew < -0.02 ? 'Calls OTM mÃ¡s caros (codicia)' : 'IV equilibrado';
   } else {
     $('m-skew').textContent = 'N/D';
     $('m-skew-sub').textContent = 'Sin datos de IV';
@@ -548,30 +548,30 @@ function renderResults(ticker, currentPrice, change, chain, expiry) {
   let signals = [];
   let bullish = 0, bearish = 0;
 
-  if (painDiff > 1)        { bullish++; signals.push(`El <strong>max pain</strong> de $${fmtNum(maxPainStrike)} está <span class="green">${fmtNum(painDiff, 1)}% por encima</span> del precio actual — gravedad hacia arriba.`); }
-  else if (painDiff < -1)  { bearish++; signals.push(`El <strong>max pain</strong> de $${fmtNum(maxPainStrike)} está <span class="red">${fmtNum(Math.abs(painDiff), 1)}% por debajo</span> del precio actual — gravedad hacia abajo.`); }
-  else                      { signals.push(`El <strong>max pain</strong> ($${fmtNum(maxPainStrike)}) está muy cerca del precio actual — los market makers no necesitan mover mucho el precio.`); }
+  if (painDiff > 1)        { bullish++; signals.push(`El <strong>max pain</strong> de $${fmtNum(maxPainStrike)} estÃ¡ <span class="green">${fmtNum(painDiff, 1)}% por encima</span> del precio actual â€” gravedad hacia arriba.`); }
+  else if (painDiff < -1)  { bearish++; signals.push(`El <strong>max pain</strong> de $${fmtNum(maxPainStrike)} estÃ¡ <span class="red">${fmtNum(Math.abs(painDiff), 1)}% por debajo</span> del precio actual â€” gravedad hacia abajo.`); }
+  else                      { signals.push(`El <strong>max pain</strong> ($${fmtNum(maxPainStrike)}) estÃ¡ muy cerca del precio actual â€” los market makers no necesitan mover mucho el precio.`); }
 
-  if (pcr > 1.2)       { bearish++; signals.push(`Ratio put/call <strong>${fmtNum(pcr, 2)}</strong> indica exceso de puts — señal <span class="red">bajista</span>, aunque en extremos puede ser contraria.`); }
-  else if (pcr < 0.7)  { bullish++; signals.push(`Ratio put/call <strong>${fmtNum(pcr, 2)}</strong> indica exceso de calls — <span class="green">sesgo alcista</span> del mercado.`); }
-  else                  { signals.push(`Ratio put/call de <strong>${fmtNum(pcr, 2)}</strong> está en zona <span class="blue">neutral</span>.`); }
+  if (pcr > 1.2)       { bearish++; signals.push(`Ratio put/call <strong>${fmtNum(pcr, 2)}</strong> indica exceso de puts â€” seÃ±al <span class="red">bajista</span>, aunque en extremos puede ser contraria.`); }
+  else if (pcr < 0.7)  { bullish++; signals.push(`Ratio put/call <strong>${fmtNum(pcr, 2)}</strong> indica exceso de calls â€” <span class="green">sesgo alcista</span> del mercado.`); }
+  else                  { signals.push(`Ratio put/call de <strong>${fmtNum(pcr, 2)}</strong> estÃ¡ en zona <span class="blue">neutral</span>.`); }
 
   if (skew !== null) {
-    if (skew > 0.03)       { bearish++; signals.push(`IV skew positivo: puts OTM más caros que calls. El mercado está comprando <span class="red">protección a la baja</span>.`); }
-    else if (skew < -0.03) { bullish++; signals.push(`IV skew negativo: calls OTM más caros. Hay demanda de <span class="green">exposición al alza</span>.`); }
+    if (skew > 0.03)       { bearish++; signals.push(`IV skew positivo: puts OTM mÃ¡s caros que calls. El mercado estÃ¡ comprando <span class="red">protecciÃ³n a la baja</span>.`); }
+    else if (skew < -0.03) { bullish++; signals.push(`IV skew negativo: calls OTM mÃ¡s caros. Hay demanda de <span class="green">exposiciÃ³n al alza</span>.`); }
   }
 
   const target = maxPainStrike;
   const targetPct = painDiff;
 
   if (bullish > bearish) {
-    badge.textContent = `↑ Alcista · $${fmtNum(target)}`;
+    badge.textContent = `â†‘ Alcista Â· $${fmtNum(target)}`;
     badge.className = 'verdict-badge bullish';
   } else if (bearish > bullish) {
-    badge.textContent = `↓ Bajista · $${fmtNum(target)}`;
+    badge.textContent = `â†“ Bajista Â· $${fmtNum(target)}`;
     badge.className = 'verdict-badge bearish';
   } else {
-    badge.textContent = `→ Neutral · $${fmtNum(target)}`;
+    badge.textContent = `â†’ Neutral Â· $${fmtNum(target)}`;
     badge.className = 'verdict-badge neutral';
   }
 
@@ -583,14 +583,14 @@ function renderResults(ticker, currentPrice, change, chain, expiry) {
   buildPainChart(painByStrike, maxPainStrike);
 }
 
-// ── Alpha Vantage API ─────────────────────────────────────────────────────────
+// â”€â”€ Alpha Vantage API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 async function fetchQuote(ticker, apiKey) {
   const url = `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${ticker}&apikey=${apiKey}`;
   const res = await fetch(url);
   const json = await res.json();
   const q = json['Global Quote'];
-  if (!q || !q['05. price']) throw new Error('No se pudo obtener el precio. Revisá el ticker o la API key.');
+  if (!q || !q['05. price']) throw new Error('No se pudo obtener el precio. RevisÃ¡ el ticker o la API key.');
   return {
     price: parseFloat(q['05. price']),
     change: parseFloat(q['10. change percent'].replace('%', ''))
@@ -603,11 +603,11 @@ async function fetchOptions(ticker, expiry, apiKey) {
   const json = await res.json();
 
   if (json['Information'] || json['Note']) {
-    throw new Error('Límite de API alcanzado o plan insuficiente. Usá la clave "demo" para ver datos de ejemplo.');
+    throw new Error('LÃ­mite de API alcanzado o plan insuficiente. UsÃ¡ la clave "demo" para ver datos de ejemplo.');
   }
 
   const raw = json['data'] || json['options'] || json['Options'];
-  if (!raw || raw.length === 0) throw new Error('Sin datos de opciones para esa fecha. Probá con otro vencimiento.');
+  if (!raw || raw.length === 0) throw new Error('Sin datos de opciones para esa fecha. ProbÃ¡ con otro vencimiento.');
 
   return raw.map(o => ({
     strike: parseFloat(o.strike || o['strike price']),
@@ -617,7 +617,7 @@ async function fetchOptions(ticker, expiry, apiKey) {
   })).filter(o => o.strike > 0 && o.oi >= 0);
 }
 
-// ── demo data ─────────────────────────────────────────────────────────────────
+// â”€â”€ demo data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function generateDemo(ticker, basePrice) {
   const chain = [];
@@ -637,7 +637,7 @@ function generateDemo(ticker, basePrice) {
   return chain;
 }
 
-// ── main ──────────────────────────────────────────────────────────────────────
+// â”€â”€ main â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 async function analyze() {
   const ticker  = $('ticker').value.trim().toUpperCase();
@@ -645,15 +645,15 @@ async function analyze() {
   const apiKey  = $('apikey').value.trim();
   const btn     = $('analyze-btn');
 
-  if (!ticker) { setStatus('Ingresá un símbolo.', 'error'); return; }
-  if (!expiry) { setStatus('Seleccioná una fecha de vencimiento.', 'error'); return; }
-  if (!apiKey) { setStatus('Ingresá tu API key (o "demo" para datos de ejemplo).', 'error'); return; }
+  if (!ticker) { setStatus('IngresÃ¡ un sÃ­mbolo.', 'error'); return; }
+  if (!expiry) { setStatus('SeleccionÃ¡ una fecha de vencimiento.', 'error'); return; }
+  if (!apiKey) { setStatus('IngresÃ¡ tu API key (o "demo" para datos de ejemplo).', 'error'); return; }
 
   btn.disabled = true;
   $('results').style.display = 'none';
 
   try {
-    setStatus(`Obteniendo precio de ${ticker}…`, 'loading');
+    setStatus(`Obteniendo precio de ${ticker}â€¦`, 'loading');
     let price, change;
 
     if (apiKey.toLowerCase() === 'demo') {
@@ -665,7 +665,7 @@ async function analyze() {
       ({ price, change } = await fetchQuote(ticker, apiKey));
     }
 
-    setStatus(`Cargando cadena de opciones para ${expiry}…`, 'loading');
+    setStatus(`Cargando cadena de opciones para ${expiry}â€¦`, 'loading');
     let chain;
 
     if (apiKey.toLowerCase() === 'demo') {
@@ -675,13 +675,13 @@ async function analyze() {
         chain = await fetchOptions(ticker, expiry, apiKey);
       } catch (e) {
         // Fallback to demo if options API fails (free tier limitation)
-        setStatus('Plan gratuito no incluye opciones — cargando demo sintético…', 'loading');
+        setStatus('Plan gratuito no incluye opciones â€” cargando demo sintÃ©ticoâ€¦', 'loading');
         await new Promise(r => setTimeout(r, 800));
         chain = generateDemo(ticker, price);
       }
     }
 
-    if (chain.length === 0) throw new Error('Cadena de opciones vacía.');
+    if (chain.length === 0) throw new Error('Cadena de opciones vacÃ­a.');
 
     setStatus('');
     renderResults(ticker, price, change, chain, expiry);
@@ -721,3 +721,4 @@ document.addEventListener('keydown', e => {
 
 </body>
 </html>
+
